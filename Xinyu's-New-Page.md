@@ -1,1 +1,0 @@
-This is Xinyu's new page.
