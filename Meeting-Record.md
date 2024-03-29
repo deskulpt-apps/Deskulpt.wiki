@@ -2,7 +2,7 @@ This page documents the content of our weekly meeting.
 
 # 2024/03/29
 
-### GitHub workflow
+## GitHub workflow
 
 We use GitHub workflow for better CI. In specifics, we
 - use `.github/workflows/build.yaml` to test if Deskulpt can build on ubuntu / mac / windows
