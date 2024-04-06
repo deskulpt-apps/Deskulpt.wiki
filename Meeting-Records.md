@@ -1,3 +1,32 @@
+# 2024/04/06
+
+## Widget API
+
+- Realize in the form of Tauri plugin, start with a minimal demo.
+- How do we restrict users' access only to these exposed API but not to our internal commands?
+- Can we allow user to do something like `import { ... } from "@deskulpt/api"`? The final resolution would be to bind the API on the `window` global object.
+
+## Tests
+
+- Romee: `bundler.rs` unit tests.
+- Yao: `config.rs` unit test.
+- Yao: `commands.rs` unit test (using Tauri test framework, in particular for our internal commands).
+- Xinyu: Widget API (after the framework is established, unit test).
+
+## Discussion
+
+- Do we want something like Docker to be able to test on other platforms?
+  - Docker does not have GUI.
+  - Use virtual machine to test different platforms (Romee and Frank will investigate).
+
+## Next steps
+
+- Yao: Solve [#6](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/issues/6).
+- Xinyu: Format the canvas window.
+- Frank: Familiarize with `React`, try to write some simple widgets.
+- Yao: Set up test and codecov GitHub workflows.
+- Xinyu: Extend widget APIs.
+
 # 2024/03/29
 
 ## GitHub workflow
