@@ -18,6 +18,50 @@
 - Do we want something like Docker to be able to test on other platforms?
   - Docker does not have GUI.
   - Use virtual machine to test different platforms (Romee and Frank will investigate).
+- Check if the following method work for resolving React and deskulpt widget api dependency (after widget api framework pr)
+  
+  Method: import map + js script
+
+  Widget code
+  ```javascript
+  import React from "@deskulpt/react"
+  import { shout } from "@deskulpt/shout"
+  ```
+
+  Source of dependencies
+  ```javascript
+  // `src/widget_dependencies/default_dependencies.js`
+  // map `@deskulpt/react` to blob url of this script
+  const React = window.__DESKULPT__.defaultDeps.React;
+  ```
+
+  ```javascript
+  // `src/widget_dependencies/widget_api.js`
+  // map `@deskulpt/shout` to blob url of this script
+  async function shout(text) {
+    try {
+      const result = await window.__TAURI_INVOKE__(
+        {cmd: "plugin:widget_api|shout_text", text: text }
+      );
+      console.log(result);
+      return result;
+    } catch (error) {
+      console.error(error);
+    }
+  }
+  ```
+
+  Import map
+  ```javascript
+  <script type="importmap">
+  {
+    "imports": {
+      "@deskulpt/react": "blob:///...default_dependencies.js"
+      "@deskulpt/widget_api": "blob:///...widget_api.js"
+    }
+  }
+  </script>
+  ```
 
 ## Next steps
 
@@ -25,7 +69,7 @@
 - Xinyu: Format the canvas window.
 - Frank: Familiarize with `React`, try to write some simple widgets.
 - Yao: Set up test and codecov GitHub workflows.
-- Xinyu: Extend widget APIs.
+- Xinyu: Extend widget APIs.  
 
 # 2024/03/29
 
