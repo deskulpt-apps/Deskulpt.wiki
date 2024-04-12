@@ -1,3 +1,22 @@
+# 2024/4/12
+
+- Command protocol: return `Result<T, String>`
+  - Why not `InvokeError`? Implementation is private, not customizable stringify output.
+  - Replace the old `CommandOut` stuff
+
+## Future Work
+
+- Frank (Xinyu): Adjust canvas layout
+  - Make the window fullscreen, transparent, and below desktop icons
+  - Make each widget div draggable
+  - Experiment cross-platform
+- Xinyu: Widget API
+  - Frontend widget API wrapper (how to create widget-specific API)
+  - How to tweak import statements?
+- Yao: Support TypeScript
+- Yao: Support external dependencies
+- Romee: Review #23, #24, more tests and macOS tests
+
 # 2024/04/06
 
 ## Widget API
