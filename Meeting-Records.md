@@ -1,4 +1,19 @@
-# 2024/4/12
+# 2024/04/19
+
+## Tasks done this week:
+- Determined the architecture of how to provide `React`
+- Published corresponding npm package to `@deskulpt-test/react`
+- Reviewed and merged 10+ PR: making widget draggable; improving format and linting workflow; adding react boundary to catch rendering errors; displaying manager window using system tray; etc.
+
+## Remaining works:
+  - Sink and float canvas 
+  - Extend widget API 
+  - Typescript support (bundler parsing; npm packages)
+  - Widget layout
+  - Widget manager (system tray (already had a PR); ref Rainmeter)
+
+
+# 2024/04/12
 
 - Command protocol: return `Result<T, String>`
   - Why not `InvokeError`? Implementation is private, not customizable stringify output.
