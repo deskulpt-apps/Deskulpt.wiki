@@ -2,18 +2,18 @@
 
 ## Tasks done this week
 
-- Determined the architecture of how to provide `react`
-- Published corresponding npm package to `@deskulpt-test/react`
-- Reviewed and merged 10+ PR: making widget draggable; improving format and linting workflow; adding react boundary to catch rendering errors; displaying manager window using system tray; etc.
+- Determined the architecture of providing packages while using internally ([#37](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/37))
+- Published the NPM package [`@deskulpt-test/react`](http://www.npmjs.com/package/@deskulpt-test/react)
+- Reviewed and merged PRs: fix test failure ([#26](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/26)); documentation setup and workflow ([#32](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/32), [#33](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/33), [#34](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/34)); make widgets draggable ([#31](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/31)); cross platform test workflow and other formatting and linting tools around the project ([#18](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/18)); adding react boundary to catch rendering errors ([#24](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/24)); integrating the manager window with the system tray ([#36](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/36)); refactoring of frontend-backend IPC interface ([#30](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/30)); fixing deprecation warning of a component ([#38](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/38))
 
 ## Remaining work
 
-- Sink and float canvas (system-dependent, [#39](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/issues/39))
-- Extend widget API ([#35](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/35) TBD soon)
-- Typescript support (bundler parsing; npm packages)
-- Widget layout
-- Widget manager (system tray [merged]; ref Rainmeter)
-- External dependencies (hard)
+- Sink and float canvas (requires system-wise implementation, [#39](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/issues/39))
+- Extend widget API (architecture in [#35](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/35), more to be done determined referring to Rainmeter)
+- Typescript support (bundler parsing in [#29](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/29); more NPM packages for testing)
+- Widget layout update and rework (memorize widget position, configure widget shape and more, etc. to be determine during development; the goal is to achieve a visual effect at least comparable with Rainmeter)
+- Widget manager update and rework (improved UI, more widget information and buttons to be determined by how widgets are configured; maybe partially refer to Rainmeter)
+- External dependencies (hard because if may again have something to do with SWC, not only bundling external dependencies but also minimizing them, and how to tweak widget source code during bundling to correctly refer to those bundled external dependencies during runtime)
 
 # 2024/04/12
 
@@ -21,7 +21,7 @@
   - Why not `InvokeError`? Implementation is private, not customizable stringify output.
   - Replace the old `CommandOut` stuff
 
-## Future Work
+## Future work
 
 - Frank (Xinyu): Adjust canvas layout
   - Make the window fullscreen, transparent, and below desktop icons
@@ -54,32 +54,32 @@
 - Do we want something like Docker to be able to test on other platforms?
   - Docker does not have GUI.
   - Use virtual machine to test different platforms (Romee and Frank will investigate).
-- Check if the following method work for resolving React and deskulpt widget api dependency (after widget api framework pr)
-  
-  Method: import map + js script
+- Rethink how to resolving React and Deskulpt widget API dependencies (after the widget API framework PR)
 
-  Widget code
-  ```javascript
-  import React from "@deskulpt/react"
-  import { shout } from "@deskulpt/shout"
+  <details>
+  <summary>Details</summary>
+  <p></p>
+
+  ```js
+  // Source code
+  import React from "@deskulpt/react";
+  import { shout } from "@deskulpt/shout";
   ```
 
-  Source of dependencies
-  ```javascript
+  ```js
   // `src/widget_dependencies/default_dependencies.js`
-  // map `@deskulpt/react` to blob url of this script
+  // map `@deskulpt/react` to blob URL  of this script
   const React = window.__DESKULPT__.defaultDeps.React;
   ```
 
-  ```javascript
+  ```js
   // `src/widget_dependencies/widget_api.js`
-  // map `@deskulpt/shout` to blob url of this script
+  // map `@deskulpt/shout` to blob URL of this script
   async function shout(text) {
     try {
-      const result = await window.__TAURI_INVOKE__(
-        {cmd: "plugin:widget_api|shout_text", text: text }
-      );
-      console.log(result);
+      const result = await window.__TAURI_INVOKE__({
+        cmd: "plugin:widget_api|shout_text", text,
+      });
       return result;
     } catch (error) {
       console.error(error);
@@ -87,8 +87,7 @@
   }
   ```
 
-  Import map
-  ```javascript
+  ```html
   <script type="importmap">
   {
     "imports": {
@@ -98,6 +97,8 @@
   }
   </script>
   ```
+
+  </details>
 
 ## Next steps
 
