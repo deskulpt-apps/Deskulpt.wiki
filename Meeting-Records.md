@@ -1,17 +1,19 @@
 # 2024/04/19
 
-## Tasks done this week:
-- Determined the architecture of how to provide `React`
+## Tasks done this week
+
+- Determined the architecture of how to provide `react`
 - Published corresponding npm package to `@deskulpt-test/react`
 - Reviewed and merged 10+ PR: making widget draggable; improving format and linting workflow; adding react boundary to catch rendering errors; displaying manager window using system tray; etc.
 
-## Remaining works:
-  - Sink and float canvas 
-  - Extend widget API 
-  - Typescript support (bundler parsing; npm packages)
-  - Widget layout
-  - Widget manager (system tray (already had a PR); ref Rainmeter)
+## Remaining work
 
+- Sink and float canvas (system-dependent, [#39](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/issues/39))
+- Extend widget API ([#35](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/35) TBD soon)
+- Typescript support (bundler parsing; npm packages)
+- Widget layout
+- Widget manager (system tray [merged]; ref Rainmeter)
+- External dependencies (hard)
 
 # 2024/04/12
 
