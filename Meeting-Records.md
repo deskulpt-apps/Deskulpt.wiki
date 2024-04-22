@@ -104,7 +104,8 @@
 
 - Yao: Solve [#6](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/issues/6).
 - Xinyu: Format the canvas window.
-- Frank: Familiarize with `React`, try to write some simple widgets.
+- Frank: Familiarize with `React`, try to write some simple widgets. 1.todo list(with stateful saving using "@deskulpt/apis";) 
+                                                                     2. weather widget using www.weatherapi.com
 - Yao: Set up test and codecov GitHub workflows.
 - Xinyu: Extend widget APIs.  
 
