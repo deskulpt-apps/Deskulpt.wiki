@@ -3,7 +3,10 @@
 We use the Chain of Responsibility (COR) design pattern in the [bundler](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/blob/main/src-tauri/src/bundler.rs).
 
 By definition, "Chain of Responsibility is a behavioral design pattern that lets you pass requests along a chain of handlers. Upon receiving a request, each handler decides either to process the request or to pass it to the next handler in the chain". In our project, we inherit the `Bundler` struct from `swc_bundler`, whose execution follows the chain: path resolver --> path loader --> bundler --> AST transformers --> emitter. In particular, we follow this pattern and implement the following parts:
-<img width="792" alt="Screenshot 2024-04-26 at 17 24 25" src="https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/assets/72342196/b2a9662c-21f5-4028-8a13-c6b192568178">
+
+<p align="center">
+  <img width="800" src="https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/assets/72342196/b2a9662c-21f5-4028-8a13-c6b192568178">
+</p>
 
 ### 1. Path Resolver
 
