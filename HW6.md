@@ -1,4 +1,4 @@
-# Group 1 COR
+# Group 1 COR by Yao Xiao and Yuchen Zhou
 
 We use the Chain of Responsibility (COR) design pattern in the [bundler](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/blob/main/src-tauri/src/bundler.rs).
 
@@ -257,4 +257,115 @@ Finally we emit the transformed AST into ECMAScript code as a string. The implem
     });
 ```
 
-# Group 2 Proxy
+## Group 2 Proxy by Xinyu Li and Runkai Zhu
+
+To implement the frontend wrapper of widget apis, we use the **proxy** design pattern.
+
+### Motivation
+
+The goal is to enable widdget developers to write their source code like this
+
+```typescript
+// A widget called `writer`
+import apis from "@deskulpt/apis"
+
+const content = await apis.fs.readFile("documents/poem.txt");    
+console.log(`File content: ${content}`);
+```
+
+The challenge is that the backend rust apis requires widget id as their argument. In backend, we have a corresponding api like this
+
+```rust
+fn read_file(widget_id: String, path: String) -> Result<String> {
+    // check if widget have access to path
+    // if so, read file and return its content as string
+}
+```
+
+Per this backend api, the `writer` widget need to call the apis by explicitly passing in its widget id
+
+```typescript
+const content = await apis.fs.readFile("writer", "documents/poem.txt");    
+```
+
+This is undesirable since it requires the widget developers to actively maintain their widget id. If they pass in the incorrect widget id, the api call would have undefined behavior (read othter's file, or fail to read file).
+
+### Failed Attempt: Class Component
+
+A natural solution is to **treat each widget as a class, and implement a class method `readFile`**
+
+```typescript
+class Widget:
+    private widgetId;
+
+    Constructor(widgetId: string) {
+        self.widgetId = widgetId;
+    }
+
+    readFile(path: string) -> Promise<string> {
+        return rawApis.readFile(self.widgetId, path);
+    }
+```
+
+However, this is incompatible with React because this requires us to extend the React *class component*, whose usage is generally not recommended. Modern React recommends developers to use *functional component* instead of *class component*.
+
+### Proxy to the rescue
+
+Another solution is to **use a proxy of api calls which pass in `widgetId` to the apis on behalf of the widgets**.
+
+Conceptually, we need to create another entity `apiProxy`
+
+```
+                           ___________________
+                          |     apiProxy      |                       |
+widgetA -readFile(path)-> |                   |-readFile("A", path)-> |
+                          |  apply widget id  |                       | Rust backend
+                          |  for widget       |                       |
+widgetB -readFile(path)-> |                   |-readFiel("B", path)-> |
+                          |___________________|                       |
+```
+
+This is hard to implement in our app because each widget is essentially a *html element in a `canvas` window*. It's impossible to learn the information of an api caller at widget runtime if each widget imports from the same JS module.
+
+Since this can't be done *at widget runtime*, we can instead do it *at widget compile time*. We redirect the widget's import to different JS modules when building the widget.
+
+In specific, here is what we do
+
+1. The source code of widget `writer` import from `@deskulpt/apis` as usual.
+   
+   ```typescript
+   import apis from "@deskulpt/apis"
+   ```
+
+2. When Deskulpt compiles this widget, it creates a js module that imports from raw apis and partially applies the widget id to the raw apis. The psesudocode would be something like this
+   
+   ```javascript
+   import rawApis from "@deskultp/rawApis"
+   
+   // supported by Deskulpt, see below
+   const widgetId = __DESKULTP_WIDGET_ID__;
+   
+   let apis = {};
+   
+   for rawApiName in rawApis:
+       const rawApi = rawApis.get(rawApiName)
+       // partially apply widgetId
+       const api = (...args) => rawApi(widgetId, ...args)
+       apis[rawApiName] = api;
+   
+   // reexport the rawApis with the same structure
+   export default apis;
+   ```
+   
+   The mysterious `__Deskulpt_widget_ID__` variable is provided by directly manipulating the Abstract Syntax Tree when building the widget to replace it with the actual widget id.
+
+3. Deskulpt make this widget-specific a blob object, create a url for it, and replace all imports from `@deskulpt/apis` with imports from this url. After this stage, the widget source code would be like this
+   
+   ```typescript
+   // import apis from "@deskulpt/apis"
+   import apis from <widgetUrl>
+   ```
+
+Now, when the widget calls the imported apis, it will automatically have widget id partially applied.
+
+
