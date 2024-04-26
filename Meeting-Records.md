@@ -1,3 +1,20 @@
+# 2024/04/26
+
+## Tasks done this week
+
+- Understood the desktop layers on MacOS and realized making a window sink below desktop icons as well as making it float up. 
+- Determined how to make windows draggable and store their position states (when the window moves, use transform; when the dragging stops, calculate its absolute position; store the position states in frontend temporarily; when the application closes, send the position states to backend and write them down)
+- Reviewed and merged PRs
+- Finished HW6
+
+## Remaining work
+
+- Improve widget sinking and floating.
+- Implement widget dragging and position remembering.
+- Extend widget API (architecture in [#35](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/35), more to be done determined referring to Rainmeter)
+- Implement the function to close/reopen a widget.
+- (Romee: hasn't finish!!!)
+
 # 2024/04/19
 
 ## Tasks done this week
