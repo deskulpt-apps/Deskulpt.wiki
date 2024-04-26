@@ -261,13 +261,13 @@ Finally we emit the transformed AST into ECMAScript code as a string. The implem
     });
 ```
 
-## Group 2 Proxy by Xinyu Li and Runkai Zhu
+# Group 2 Proxy by Xinyu Li and Frank Zhu
 
-To implement the frontend wrapper of widget apis, we use the **proxy** design pattern.
+To implement the frontend wrapper of widget APIs, we use the **proxy** design pattern.
 
 ### Motivation
 
-The goal is to enable widdget developers to write their source code like this
+The goal is to enable widget developers to write their source code like this
 
 ```typescript
 // A widget called `writer`
@@ -277,7 +277,7 @@ const content = await apis.fs.readFile("documents/poem.txt");
 console.log(`File content: ${content}`);
 ```
 
-The challenge is that the backend rust apis requires widget id as their argument. In backend, we have a corresponding api like this
+The challenge is that the backend rust APIs requires widget id as their argument. In backend, we have a corresponding API like this:
 
 ```rust
 fn read_file(widget_id: String, path: String) -> Result<String> {
@@ -286,13 +286,13 @@ fn read_file(widget_id: String, path: String) -> Result<String> {
 }
 ```
 
-Per this backend api, the `writer` widget need to call the apis by explicitly passing in its widget id
+Per this backend API, the `writer` widget need to call the APIs by explicitly passing in its widget ID
 
 ```typescript
 const content = await apis.fs.readFile("writer", "documents/poem.txt");    
 ```
 
-This is undesirable since it requires the widget developers to actively maintain their widget id. If they pass in the incorrect widget id, the api call would have undefined behavior (read othter's file, or fail to read file).
+This is undesirable since it requires the widget developers to actively maintain their widget ID. If they pass in the incorrect widget ID, the API call would have undefined behavior (read other's file, or fail to read file).
 
 ### Failed Attempt: Class Component
 
@@ -321,12 +321,12 @@ Conceptually, we need to create another entity `apiProxy`
 
 ```
                            ___________________
-                          |     apiProxy      |                       |
-widgetA -readFile(path)-> |                   |-readFile("A", path)-> |
-                          |  apply widget id  |                       | Rust backend
-                          |  for widget       |                       |
-widgetB -readFile(path)-> |                   |-readFiel("B", path)-> |
-                          |___________________|                       |
+                          |     apiProxy      |                        |
+widgetA -readFile(path)-> |                   | -readFile("A", path)-> |
+                          |  apply widget id  |                        |  Rust
+                          |  for widget       |                        | backend
+widgetB -readFile(path)-> |                   | -readFiel("B", path)-> |
+                          |___________________|                        |
 ```
 
 This is hard to implement in our app because each widget is essentially a *html element in a `canvas` window*. It's impossible to learn the information of an api caller at widget runtime if each widget imports from the same JS module.
