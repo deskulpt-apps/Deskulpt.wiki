@@ -1,14 +1,13 @@
 # Group 1 COR
 
-We use Chain of Responsibility (COR) design pattern in [bunder](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/blob/main/src-tauri/src/bundler.rs).
+We use the Chain of Responsibility (COR) design pattern in the [bundler](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/blob/main/src-tauri/src/bundler.rs).
 
-By definition, "Chain of Responsibility is a behavioral design pattern that lets you pass requests along a chain of handlers. Upon receiving a request, each handler decides either to process the request or to pass it to the next handler in the chain".
+By definition, "Chain of Responsibility is a behavioral design pattern that lets you pass requests along a chain of handlers. Upon receiving a request, each handler decides either to process the request or to pass it to the next handler in the chain". In our project, we inherit the `Bundler` struct from `swc_bundler`, whose execution follows the chain: path resolver --> path loader --> bundler --> AST transformers --> emitter. In particular, we follow this pattern and implement the following parts:
 
-In our project, we inherite `Bundler` from `swc_bundler`, its execution follows the chain: Path Resolver --> Path Loader --> AST Transform --> Bundler --> Emitter. In specific, we follow this chain of responsibility and implement the following parts:
+### 1. Path Resolver
 
-1. We firstly implemented `PathResolver`, which is in charge of resolving the module specifiers in the import statements. If `path` refers to a file then it is directly returned. Otherwise, `path` with each extension in [`EXTENSIONS`] is tried in order.
+`PathResolver` is in charge of resolving the module specifiers in the import statements. If `path` refers to a file, it is directly returned. Otherwise, `path` with each implicitly supported extension is tried in order. The implementation is as follows:
 
-The code implementation for this part is:
 ```rust
 struct PathResolver {
     root: PathBuf,
@@ -112,7 +111,9 @@ impl Resolve for PathResolver {
 
 ```
 
-2. Next, we need `PathLoader` to parse the source file into a module AST. The code implementation is
+### 2. Path Loader
+
+We use `PathLoader` to parse the source file into a module AST. The implementation is as follows:
   
 ```rust
 struct PathLoader(Lrc<SourceMap>);
@@ -124,7 +125,6 @@ impl Load for PathLoader {
             _ => unreachable!(),
         };
 
-        // @Charlie-XIAO: maybe need to use Syntax::TypeScript based on file extension
         let syntax = Syntax::Es(EsConfig { jsx: true, ..Default::default() });
 
         // Parse the file as a module; note that transformations are not applied here,
@@ -165,16 +165,15 @@ impl Load for PathLoader {
 }
 ```
 
-3. As for putting these steps together, we create a new `Bundler` from `swc_bundler` and bind it with our `PathResolver` and `PathLoader`, the code implementation for this part is
+### 3. Bundler
+
+`Bundler` from `swc_bundler` puts `PathResolver` and `PathLoader` together and performs the chain of responsibility pattern internally. The implementation is as follows:
    
 ```rust
 let mut bundler = Bundler::new(
     &globals,
     cm.clone(),
     PathLoader(cm.clone()),
-    // The path resolver produces paths with the \\?\ prefix on Windows, and since
-    // we need to compare paths with the root we canonicalize the root path here to
-    // get the same prefix; XXX not sure if there will be symlink issues
     PathResolver { root: root.canonicalize()?.to_path_buf() },
     // We must disabled the default tree-shaking by the SWC bundler, otherwise it
     // will remove unused `React` variables, which is required by the JSX transform
@@ -187,6 +186,75 @@ let mut bundler = Bundler::new(
 );
 ```
 
-When `bundler.bundle` is called, the chain of responsibility introduced above will perform. 
+### 4. AST transforms
+
+We apply a sequence of AST transforms to the bundled AST. Each of them is responsible for a single type of transformation (use-case). Currently, we apply DCE (dead-code elimination), JSX transform (interpret react syntax), and import renamer transform (our custom transformer). The implementation is as follows:
+
+```rust
+    let code = GLOBALS.set(&globals, || {
+        // Tree-shaking optimization in the bundler is disabled, so we need to manually
+        // apply the transform; we need to retain the top level mark `React` because it
+        // is needed by the JSX transform even if not explicitly used in the code
+        let mut tree_shaking = Repeat::new(dce::dce(
+            dce::Config { top_retain: vec![Atom::from("React")], ..Default::default() },
+            Mark::new(),
+        ));
+
+        // There are two types of JSX transforms ("classic" and "automatic"), see
+        // https://legacy.reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html
+        //
+        // The "automatic" transform automatically imports from "react/jsx-runtime", but
+        // this module is not available when runnning the bundled code in the browser,
+        // so we have to use the "classic" transform instead. The "classic" transform
+        // requires `React` to be in scope, which we can require users to bring into
+        // scope by assigning `const React = window.__DESKULPT__.React`.
+        let mut jsx_transform = jsx::<SingleThreadedComments>(
+            cm.clone(),
+            None,
+            Default::default(), // options, where runtime defaults to "classic"
+            Mark::new(),        // top level mark
+            Mark::new(),        // unresolved mark
+        );
+
+        // We need to rename the imports of `@deskulpt-test/apis` to the blob URL which
+        // wraps the widget APIs to avoid exposing the raw APIs that allow specifying
+        // widget IDs; note that this transform should be done last to avoid messing up
+        // with import resolution
+        let mut wrap_apis = as_folder(ImportRenamer(
+            [("@deskulpt-test/apis".to_string(), apis_blob_url)].into(),
+        ));
+
+        // Apply the module transformations
+        let module = module
+            .fold_with(&mut tree_shaking)
+            .fold_with(&mut jsx_transform)
+            .fold_with(&mut wrap_apis);
+
+       // -- snip emitter logic --
+```
+
+### 5. Emitter
+
+Finally we emit the transformed AST into ECMAScript code as a string. The implementation is as follows:
+
+```rust
+    let code = GLOBALS.set(&globals, || {
+        // -- snip AST transforms logic
+
+        // Emit the bundled module as string into a buffer
+        let mut buf = vec![];
+        {
+            let wr = JsWriter::new(cm.clone(), "\n", &mut buf, None);
+            let mut emitter = Emitter {
+                cfg: swc_ecma_codegen::Config::default().with_minify(true),
+                cm: cm.clone(),
+                comments: None,
+                wr: Box::new(wr) as Box<dyn WriteJs>,
+            };
+            emitter.emit_module(&module).unwrap();
+        }
+        String::from_utf8_lossy(&buf).to_string()
+    });
+```
 
 # Group 2 Proxy
