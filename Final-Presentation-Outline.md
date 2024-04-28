@@ -1,3 +1,5 @@
+This documentation provides an outline of the final presentation. It contains the structure and content of our final presentation.
+
 Date of Presentation: 2024/05/07
 
 Requirement: 22min presentation in total
