@@ -1,5 +1,3 @@
-# Outline of Final Presentation
-
 Date of Presentation: 2024/05/07
 
 Requirement: 22min presentation in total
