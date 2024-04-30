@@ -102,7 +102,7 @@ This is a list of features we want to demonstrate using our demo widgets
 
   - other apis if needed 
 
-- (Optional) Externla Dependencies
+- (Optional) External Dependencies
   
   Widget developers can bundle external dependencies with `create-deskulpt-widget`
 
