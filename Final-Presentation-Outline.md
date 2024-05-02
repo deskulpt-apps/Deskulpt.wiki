@@ -74,6 +74,10 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
     
     maximzied or fullscreen? decoration, transparency?
 
+  - A dirty bug: blob url unexpected behavior on linux (webkit2gtk) [issue #50](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/issues/50)
+
+    Blob url not accessible on linux (WebKitGTK) if blob url creator and accessor are on same origin but different path, . This behavior is divergent from the doc of blob.
+
   - ...
  
 ## Demo (10 min)
