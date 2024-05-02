@@ -13,7 +13,7 @@
 - Implement widget dragging and position remembering.
 - Extend widget API (architecture in [#35](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/pull/35), more to be done determined referring to Rainmeter)
 - Implement the function to close/reopen a widget.
-- (Romee: hasn't finish!!!)
+
 
 # 2024/04/19
 
