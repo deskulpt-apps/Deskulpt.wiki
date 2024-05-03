@@ -166,9 +166,15 @@ This is a list of features we want to demonstrate using our demo widgets
 
 **[2min] Romee: Choice of Process & Future work**
 
-- A logging panel
+- CI
 
-- External dependencies 
+  - Test build under different platforms
+
+- Future Work
+
+  - A logging panel
+
+  - External dependencies 
 
 ## After this semester...
 
