@@ -141,7 +141,7 @@ This is a list of features we want to demonstrate using our demo widgets
 
 > You should first restate the process that you planned to follow the beginning of the semester. Then ,give your insights on what worked well and what did not, and how you adjusted along the way.
 
-Future work
+**[2min] Romee: Future work**
 
 - A logging panel
 
