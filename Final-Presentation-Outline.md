@@ -12,6 +12,8 @@ Requirement: 22min presentation in total
 
 Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9J8WBFfe7KFcpnjX6ka3ca7ch_TmC1mq5JWRs5QQ/edit?usp=sharing)
 
+**Bold** text are contents to be included in the presentation.
+
 ## Technical Presentation (10 min)
 
 ### Code Walkthrough
@@ -42,13 +44,17 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
 
   Task Allocation
 
-  - Xinyu: 
+  - **Xinyu: default dependency wrapper**
 
-  - Charlie: 
+    how `react` and widget api are wrapped and provided to frontend
 
-  - Romee: 
+  - **Charlie: Bundler, Widget State Management**
 
-  - Frank: 
+  - **Romee: Tray Icon**
+
+  - **Frank: Widget API**
+
+    what apis are provided
 
 ### Lesson learned
 
@@ -56,7 +62,7 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
 
   - Switch from class component to functional component. Several closed PRs, refactored before merging into main branch.
 
-  - Migration to Tauri v2 beta for more powerful apis (`setAlwaysOnBottom()`)
+  - **Migration to Tauri v2 beta for more powerful apis (`setAlwaysOnBottom()`)**
 
   - ...
 
@@ -74,7 +80,7 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
     
     maximzied or fullscreen? decoration, transparency?
 
-  - A dirty bug: blob url unexpected behavior on linux (webkit2gtk) [issue #50](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/issues/50)
+  - A dirty bug: **blob url unexpected behavior on linux (webkit2gtk)** [issue #50](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/issues/50)
 
     Blob url not accessible on linux (WebKitGTK) if blob url creator and accessor are on same origin but different path, . This behavior is divergent from the doc of blob.
 
