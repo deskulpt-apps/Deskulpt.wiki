@@ -14,6 +14,14 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
 
 **Bold text are contents to be included in the presentation.**
 
+# Task Allocation
+
+This section list the task for each team member. For details, see next section.
+
+
+
+# Content in Detail
+
 ## Technical Presentation (10 min)
 
 ### Code Walkthrough
