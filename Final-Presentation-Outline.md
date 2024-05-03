@@ -18,7 +18,7 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
 
 This section list the task for each team member. For details, see next section.
 
-- [15min] Technical Presentation
+- [14min] Technical Presentation
   - [3min] Charlie: Widget State Management, Bundler
   - [3min] Frank: Backend Widget API
   - [3min] Romee: npm package (how `react` is wrapped), Tray Icon
