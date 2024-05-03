@@ -63,9 +63,9 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
 
   - Switch from class component to functional component. Several closed PRs, refactored before merging into main branch.
 
-  - **[2min] Romee: Migration to Tauri v2 beta for more powerful apis (`setAlwaysOnBottom()`)**
+  - **[1min] Romee: Migration to Tauri v2 beta for more powerful apis (`setAlwaysOnBottom()`)**
 
-  - **[2min] Charlie: Widget state management, refactored**
+  - **[1min] Charlie: Widget state management, refactored**
 
 - Problems
 
@@ -81,7 +81,7 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
     
     maximzied or fullscreen? decoration, transparency?
 
-  - **[2min] Xinyu: A dirty bug: blob url unexpected behavior on linux (webkit2gtk)** [issue #50](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/issues/50)
+  - **[1min] Xinyu: A dirty bug: blob url unexpected behavior on linux (webkit2gtk)** [issue #50](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/issues/50)
 
     Blob url not accessible on linux (WebKitGTK) if blob url creator and accessor are on same origin but different path, . This behavior is divergent from the doc of blob.
  
