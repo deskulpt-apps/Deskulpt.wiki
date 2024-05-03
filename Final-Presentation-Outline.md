@@ -18,8 +18,18 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
 
 This section list the task for each team member. For details, see next section.
 
-
-
+- [15min] Technical Presentation
+  - [3min] Charlie: Widget State Management, Bundler
+  - [3min] Frank: Backend Widget API
+  - [3min] Romee: npm package (how `react` is wrapped), Tray Icon
+  - [3min] Xinyu: widget api wrapper
+  - [1min] Romee: Migration to Tauri v2 beta for more powerful apis (`setAlwaysOnBottom()`)
+  - [1min] Charlie: Widget state management, refactored
+  - [1min] Charlie: Widget state management, refactored
+- [6min] Demo
+  - [6min] Frank: Demonstrate all features of the software.
+- [2min] Discussion & Reflection
+  - [2min] Romee: Choice of Process & Future work
 # Content in Detail
 
 ## Technical Presentation (10 min)
@@ -56,7 +66,15 @@ This section list the task for each team member. For details, see next section.
 
   - **[3min] Frank: Backend Widget API**
 
-    What are provided? Mention the access control of `fs` api as well.
+    - What apis are provided? 
+      
+      `fs`, `sysinfo` (show source code excerpt, show one tauri command for each module)
+
+      List all pub tauri commands (use `/src-tauri/build.rs`)
+
+    - Mention the access control of `fs` api as well.
+
+      `fs` has access control: a widget can only access content in its widget folder. Show source code of `validate_widget_id`.
 
   - **[3min] Romee: npm package (how `react` is wrapped), Tray Icon**
 
@@ -95,15 +113,13 @@ This section list the task for each team member. For details, see next section.
  
 ## Demo (10 min)
 
-**[4-5min] Frank: Demonstrate all features of the software.**
+**[6min] Frank: Demonstrate all features of the software.**
 
 - Demonstrate using a a pre-recorded video, with live commentary.
 
 - Start from installation of Deskulpt. (Run `npm run tauri build` before demo, and use the generated installer for demo)
 
 - Show how to "install" a widget by dragging something to widget base folder.
-
-**[2-1min] Charlie: Widget State Persistency**
 
 ### Features to-be-shown
 
@@ -149,7 +165,7 @@ This is a list of features we want to demonstrate using our demo widgets
 
 > You should first restate the process that you planned to follow the beginning of the semester. Then ,give your insights on what worked well and what did not, and how you adjusted along the way.
 
-**[2min] Romee: Future work**
+**[2min] Romee: Choice of Process & Future work**
 
 - A logging panel
 
