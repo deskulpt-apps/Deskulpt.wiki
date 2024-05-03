@@ -93,7 +93,7 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
 
 - Start from installation of Deskulpt. (Run `npm run tauri build` before demo, and use the generated installer for demo)
 
-- Show how to "install" a widget by dragging something to widgets folder.
+- Show how to "install" a widget by dragging something to widget base folder.
 
 ### Features to-be-shown
 
