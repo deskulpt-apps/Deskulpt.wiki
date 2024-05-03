@@ -12,7 +12,7 @@ Requirement: 22min presentation in total
 
 Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9J8WBFfe7KFcpnjX6ka3ca7ch_TmC1mq5JWRs5QQ/edit?usp=sharing)
 
-**Bold** text are contents to be included in the presentation.
+**Bold text are contents to be included in the presentation.**
 
 ## Technical Presentation (10 min)
 
