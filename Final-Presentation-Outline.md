@@ -87,13 +87,15 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
  
 ## Demo (10 min)
 
-**[6min] Frank: Demonstrate all features of the software.**
+**[4-5min] Frank: Demonstrate all features of the software.**
 
 - Demonstrate using a a pre-recorded video, with live commentary.
 
 - Start from installation of Deskulpt. (Run `npm run tauri build` before demo, and use the generated installer for demo)
 
 - Show how to "install" a widget by dragging something to widget base folder.
+
+**[2-1min] Charlie: Widget State Persistency**
 
 ### Features to-be-shown
 
