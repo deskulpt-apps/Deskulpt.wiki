@@ -44,16 +44,17 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
 
   Task Allocation
 
-  - **Xinyu: default dependency wrapper**
+  - **[3min] Charlie: Widget State Management, Bundler**
+
+  - **[3min] Frank: Backend Widget API**
+
+    What are provided? Mention the access control of `fs` api as well.
+
+  - **[3min] Romee: npm package (how `react` is wrapped), Tray Icon**
+
+  - **[3min] Xinyu: widget api wrapper**
 
     how `react` and widget api are wrapped and provided to frontend
-
-  - **Charlie: Bundler, Widget State Management**
-
-  - **Romee: Tray Icon**
-
-  - **Frank: Widget API**
-
     what apis are provided
 
 ### Lesson learned
@@ -62,9 +63,9 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
 
   - Switch from class component to functional component. Several closed PRs, refactored before merging into main branch.
 
-  - **Migration to Tauri v2 beta for more powerful apis (`setAlwaysOnBottom()`)**
+  - **[2min] Romee: Migration to Tauri v2 beta for more powerful apis (`setAlwaysOnBottom()`)**
 
-  - ...
+  - **[2min] Charlie: Widget state management, refactored**
 
 - Problems
 
@@ -80,15 +81,19 @@ Link to Slide: [final_presentation](https://docs.google.com/presentation/d/16fC9
     
     maximzied or fullscreen? decoration, transparency?
 
-  - A dirty bug: **blob url unexpected behavior on linux (webkit2gtk)** [issue #50](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/issues/50)
+  - **[2min] Xinyu: A dirty bug: blob url unexpected behavior on linux (webkit2gtk)** [issue #50](https://github.com/CSCI-SHU-410-SE-Project/Deskulpt/issues/50)
 
     Blob url not accessible on linux (WebKitGTK) if blob url creator and accessor are on same origin but different path, . This behavior is divergent from the doc of blob.
-
-  - ...
  
 ## Demo (10 min)
 
-Demonstrate all features of the software. Mention those that are not fully working as well
+**[6min] Frank: Demonstrate all features of the software.**
+
+- Demonstrate using a a pre-recorded video, with live commentary.
+
+- Start from installation of Deskulpt. (Run `npm run tauri build` before demo, and use the generated installer for demo)
+
+- Show how to "install" a widget by dragging something to widgets folder.
 
 ### Features to-be-shown
 
@@ -133,6 +138,12 @@ This is a list of features we want to demonstrate using our demo widgets
 ## Discussion / Reflection (2 min)
 
 > You should first restate the process that you planned to follow the beginning of the semester. Then ,give your insights on what worked well and what did not, and how you adjusted along the way.
+
+Future work
+
+- A logging panel
+
+- External dependencies 
 
 ## After this semester...
 
