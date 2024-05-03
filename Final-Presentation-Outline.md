@@ -24,8 +24,7 @@ This section list the task for each team member. For details, see next section.
   - [3min] Romee: npm package (how `react` is wrapped), Tray Icon
   - [3min] Xinyu: widget api wrapper
   - [1min] Romee: Migration to Tauri v2 beta for more powerful apis (`setAlwaysOnBottom()`)
-  - [1min] Charlie: Widget state management, refactored
-  - [1min] Xinyu: A dirty bug: blob url unexpected behavior on linux (webkit2gtk)
+  - [1min] Charlie: Widget state management, refactored, widget module blob url and widget api blob url
 - [6min] Demo
   - [6min] Frank: Demonstrate all features of the software.
 - [2min] Discussion & Reflection
