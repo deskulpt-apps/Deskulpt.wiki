@@ -110,7 +110,7 @@ This section list the task for each team member. For details, see next section.
 
     Blob url not accessible on linux (WebKitGTK) if blob url creator and accessor are on same origin but different path, . This behavior is divergent from the doc of blob.
  
-## Demo (10 min)
+## Demo (10 min) see widgets-demo repository
 
 **[6min] Frank: Demonstrate all features of the software.**
 
